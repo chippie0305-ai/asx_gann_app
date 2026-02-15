@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASX Gann Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ASX Gann Analysis</h1>
+        <form action="/" method="post">
+            <label for="ticker">Enter ASX Ticker (e.g., BHP.AX):</label>
+            <input type="text" id="ticker" name="ticker" value="{{ ticker_symbol if ticker_symbol else '' }}" required>
+            <button type="submit">Get Gann Analysis</button>
+        </form>
+
+        {% if report %}
+        <div class="report-card">
+            <h2>Gann Report for {{ report.ticker }}</h2>
+            {% if report.error %}
+                <p class="error">Error: {{ report.error }}</p>
+            {% else %}
+                <p><strong>Current Price:</strong> ${{ report.current_price | round(2) }}</p>
+                <p><strong>90° Vibration (Support/Resist):</strong> ${{ report['90_vibration'] | round(2) }}</p>
+                <p><strong>180° Vibration (Strong Pivot):</strong> ${{ report['180_vibration'] | round(2) }}</p>
+                <p><strong>360° Vibration (Master Cycle):</strong> ${{ report['360_vibration'] | round(2) }}</p>
+                <p><strong>Sydney Market Time:</strong> {{ report.sydney_market_time }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if error_message %}
+        <div class="error-message">
+            <p>{{ error_message }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
